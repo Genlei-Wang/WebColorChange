@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "网页背景色切换器",
-  "version": "1.0",
+  "version": "1.0.2",
   "description": "一键切换网页背景色，解决浅色背景白色文字看不清的问题",
   "permissions": [
     "activeTab",

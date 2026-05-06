@@ -62,9 +62,9 @@ WebColorChange/
 
 - **Manifest V3**：使用最新的Chrome插件标准
 - **CSS注入**：通过CSS样式覆盖实现主题切换
-- **本地存储**：使用Chrome Storage API保存用户设置
+- **本地存储**：使用Chrome Storage API保存用户设置；页面加载时按上次选择自动应用主题
 - **消息传递**：popup与content script间的通信机制
-- **动态监听**：支持单页应用的页面变化检测
+- **画布背景**：在 `html` / `body` 之外，对常见框架根（如 `#root`、`#app`、`#__next`、`main`）、站点级 `header[role="banner"]` / `footer[role="contentinfo"]`、以及少量稳定页面容器（如必应 `#b_content`、简道云类 `body#root` 首子节点 / `*-bg-page-wrapper`）同步主题背景色，减轻“字和表单变了、大块底图仍是白”的割裂感
 
 ## 兼容性
 
@@ -84,6 +84,14 @@ A: 部分网站使用了复杂的CSS规则，可能会与插件样式产生冲�
 A: 在 `chrome://extensions/` 页面找到本插件，点击「移除」即可。
 
 ## 更新日志
+
+### v1.0.2 (2026-05-06)
+- 优化：为站点级顶栏/页脚（`header[role="banner"]`、`footer[role="contentinfo"]`）同步主题背景，改善 GitHub 等「主体已暗、顶栏仍白」的情况
+- 优化：简道云类布局（`body#root` 下首子层、类名含 `bg-page-wrapper` 的整页容器）与必应结果页主容器（`#b_content`、`#b_footer`）纳入同一套「画布背景」规则，深色/护眼模式下大块区域与文字更一致
+
+### v1.0.1 (2026-05-06)
+- 修复：多数单页应用在 `#root` / `#app` / `#__next` 等根节点上自带不透明背景，仅改 `html`/`body` 时视觉上背景几乎不变；现为这些常见挂载根同步主题背景色，与文字/表单对比度策略一致
+- 修复：注入 content script 时读取 `chrome.storage` 中保存的主题并自动应用，与说明中的「记忆上次选择」行为一致
 
 ### v1.0 (2024-01-01)
 - 🎉 首次发布
