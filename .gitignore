@@ -1,0 +1,19 @@
+.DS_Store
+
+# Packaged extension archives
+*.zip
+*.crx
+
+# Third-party source/dependencies kept locally only
+darkreader-main/
+node_modules/
+
+# Build and cache outputs
+dist/
+build/
+.cache/
+coverage/
+
+# Local editor/config noise
+.vscode/
+.idea/

@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "网页背景色切换器",
+  "version": "1.0",
+  "description": "一键切换网页背景色，解决浅色背景白色文字看不清的问题",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "切换网页背景色"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "icons": {
+    "16": "icon16.svg",
+    "48": "icon48.svg",
+    "128": "icon128.svg"
+  }
+}
